@@ -1,0 +1,4 @@
+# app-ads.txt for all Chauhan PlayLab apps.
+# Placeholder: no AdMob account yet. When it exists, copy the line AdMob shows you
+# (Apps > View all apps > app-ads.txt) below this comment, without the leading '#'. Format:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

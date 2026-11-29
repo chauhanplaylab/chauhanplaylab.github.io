@@ -1,0 +1,87 @@
+/* Shared layout for every page. The studio pages' near-black + neon cyan look is at the end (body.studio). */
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+:root { --bg: #18123a; --bg2: #2b2064; --card: #fff; --ink: #251c4d; --soft: #5d557f; --link: #5a2fc2; --accent: #ffcd28; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff; background: linear-gradient(180deg, var(--bg), var(--bg2)); overflow-wrap: break-word; }
+main { flex: 1; padding-bottom: 3rem; }
+h1, h2, h3, .brand, .name, .btn, .play, summary { font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 8vw, 3.4rem); margin: 0 0 .5rem; }
+h2 { font-size: 1.5rem; margin: 2.2rem 0 .8rem; }
+h3 { font-size: 1.15rem; margin: 0 0 .35rem; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1rem; }
+.narrow { max-width: 48rem; }
+.skip { position: absolute; left: -999px; background: #fff; color: var(--ink); padding: .5rem 1rem; }
+.skip:focus { left: .5rem; top: .5rem; z-index: 9; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding-top: .7rem; padding-bottom: .7rem; }
+.brand { display: block; padding: .2rem 0; font-size: 1.35rem; text-decoration: none; }
+.foot-mark { font: 600 1.15rem/1.2 "Fredoka", system-ui, sans-serif; margin: 0 0 .6rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+nav a { display: inline-block; padding: .45rem 0; text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+.hero { text-align: center; padding: 2.5rem 0 1rem; }
+.lead { font-size: 1.2rem; max-width: 34rem; margin: 0 auto 1.2rem; }
+.card { background: var(--card); color: var(--ink); border-radius: 1.25rem; padding: 1.25rem; box-shadow: 0 10px 30px rgba(10, 5, 35, .25); }
+.card a { color: var(--link); }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.games, .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.game { padding: 0; transition: transform .15s; }
+.game:hover { transform: translateY(-4px); }
+.game a { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; padding: 1.25rem; height: 100%; color: var(--ink); text-decoration: none; }
+.game img { border-radius: 22px; }
+.name { font-size: 1.5rem; }
+.what { color: var(--soft); }
+.tag { background: #efeaff; color: var(--link); border-radius: 99px; padding: .15rem .8rem; font-size: .85rem; }
+.btn { display: inline-block; background: var(--accent); color: #2a1850 !important; border-radius: 99px; padding: .75rem 1.5rem; text-decoration: none; }
+.doc { margin-top: 1.5rem; }
+.doc h1 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+.doc h2 { font-size: 1.3rem; margin: 1.8rem 0 .5rem; }
+.doc h3 { margin-top: 1.2rem; }
+.doc ul, .doc ol { padding-left: 1.2rem; }
+.doc code { overflow-wrap: anywhere; }
+.sub { color: var(--soft); margin-top: 0; }
+.contact { background: #fff4cc; border-radius: .9rem; padding: .2rem 1rem; }
+details { border-top: 1px solid #e4def5; padding: .8rem 0; }
+summary { cursor: pointer; font-size: 1.08rem; }
+.todo { background: #fff4cc; padding: .3rem .6rem; border-radius: .4rem; }
+.bottom { background: rgba(8, 4, 28, .45); text-align: center; font-size: .9rem; padding: 1.2rem 0; }
+.bottom nav { justify-content: center; }
+.shots { list-style: none; margin: 0; padding: 0 0 .8rem; display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.shots li { flex: 0 0 min(68%, 15rem); scroll-snap-align: center; }
+.shots img { border-radius: 1rem; }
+.appicon { width: min(60vw, 15rem); border-radius: 22%; margin: 0 auto 1.2rem; box-shadow: 0 16px 40px rgba(30, 5, 60, .4); }
+@media (min-width: 48rem) {
+  .hero .appicon + div { text-align: left; }
+  .hero .wrap:has(.appicon) { display: flex; align-items: center; justify-content: center; gap: 3rem; }
+  .hero .appicon { margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; }
+  .hero .appicon + div .lead { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+/* Studio pages (home, About, website privacy, 404): near-black + neon cyan, the studio colours. */
+body.studio { --bg: #060b12; --bg2: #060b12; --card: #0d151f; --ink: #eef6fa; --soft: #a3b6c4; --link: #2fd8ff; --accent: #2fd8ff;
+  --line: #1c2a38; background: radial-gradient(60rem 28rem at 50% -6rem, rgba(47, 216, 255, .13), transparent 70%), var(--bg); }
+.studio .top { border-bottom: 1px solid var(--line); }
+.studio nav a:hover, .studio nav a[aria-current] { color: var(--accent); }
+.studio h2 { display: flex; align-items: center; gap: .6rem; }
+.studio h2::before { content: ""; width: .3rem; height: 1.1em; border-radius: 99px; background: var(--accent); }
+.studio .doc h2::before { content: none; }
+.studio .lead { color: var(--soft); }
+.studio .card { border: 1px solid var(--line); border-radius: 1rem; box-shadow: none; }
+.studio .card h3 { color: var(--accent); }
+.studio .game:hover { border-color: var(--accent); }
+.studio .tag { background: rgba(47, 216, 255, .13); }
+.studio .btn { color: #060b12 !important; border-radius: 99px; }
+.studio .skip { background: var(--accent); color: #060b12; }
+.studio details { border-top-color: var(--line); }
+.studio .contact, .studio .todo { background: rgba(47, 216, 255, .11); }
+.studio .bottom { background: #03070c; border-top: 1px solid var(--line); color: var(--soft); }
+.about-hero { padding-top: 3.5rem; }
+.big-mark { margin-bottom: 1.2rem; }

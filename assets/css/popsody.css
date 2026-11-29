@@ -1,0 +1,21 @@
+/* Popsody candy theme: purple-to-pink like the store art, rising bubbles, rainbow title. */
+body.candy { background: linear-gradient(180deg, #4b3996 0%, #7b3f9f 55%, #a93a8e 100%); position: relative; isolation: isolate; }
+body.candy::before { content: ""; position: fixed; inset: 0 0 -420px; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, transparent 11px, rgba(255,255,255,.22) 12px 14px, transparent 15px),
+    radial-gradient(circle, transparent 5px, rgba(255,255,255,.2) 6px 8px, transparent 9px),
+    radial-gradient(circle, rgba(255,255,255,.14) 0 5px, transparent 6px);
+  background-size: 190px 420px, 130px 210px, 250px 140px; background-position: 20px 40px, 80px 10px, 40px 90px;
+  animation: rise 26s linear infinite; }
+@keyframes rise { to { transform: translateY(-420px); } }
+.title { display: inline-block; font-size: clamp(3rem, 17vw, 5.5rem); letter-spacing: .01em; }
+.title span { display: inline-block; text-shadow: 0 .05em 0 #1d0f3d, .035em 0 0 #1d0f3d, -.035em 0 0 #1d0f3d, 0 -.035em 0 #1d0f3d, 0 .1em 0 rgba(29,15,61,.45); }
+.title span:nth-child(odd) { transform: rotate(-5deg); }
+.title span:nth-child(even) { transform: rotate(4deg); }
+.c0 { color: #ff4a3d; } .c1 { color: #ffcd28; } .c2 { color: #43dc6a; } .c3 { color: #3fa9ff; } .c4 { color: #ff62c0; } .c5 { color: #ff9a1f; }
+h1 small { display: block; font-size: clamp(1.3rem, 5.5vw, 1.8rem); text-shadow: 0 2px 0 #1d0f3d; }
+.play { display: inline-block; font-size: 1.1rem; }
+.play.soon { border: 2px solid #fff; border-radius: 99px; padding: .6rem 1.3rem; background: rgba(35, 16, 80, .55); }
+.fine { font-size: .9rem; }
+.candy .card h3 { color: #5a2fc2; }
+.candy .card p { margin: .5rem 0; }
+.candy .bottom { margin-top: auto; }
