@@ -1,6 +1,6 @@
 # Chauhan PlayLab website
 
-The official website of Chauhan PlayLab, an independent games studio, and its game Popsody: Fizzy Water Sort.
+The official website of Chauhan PlayLab, an independent games studio, and its game Popsody: Soda Water Sort.
 
 Visit: https://chauhanplaylab.github.io
 

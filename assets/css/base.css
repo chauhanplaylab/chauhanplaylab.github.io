@@ -60,7 +60,7 @@ summary { cursor: pointer; font-size: 1.08rem; }
   .hero .appicon + div { text-align: left; }
   .hero .wrap:has(.appicon) { display: flex; align-items: center; justify-content: center; gap: 3rem; }
   .hero .appicon { margin: 0; }
-  .shots { display: grid; grid-template-columns: repeat(6, 1fr); overflow: visible; }
+  .shots { display: grid; grid-template-columns: repeat(5, 1fr); overflow: visible; }
   .hero .appicon + div .lead { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
